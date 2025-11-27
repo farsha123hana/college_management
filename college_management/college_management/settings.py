@@ -32,7 +32,10 @@ SECRET_KEY = 'django-insecure-oen2^)13ci0jgz^uw-#)wmy%a3a87!8*lh2mc-%kh92hq5lrvc
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
-ALLOWED_HOSTS = []
+ALLOWED_HOSTS = [
+    "localhost",
+    "127.0.0.1",
+    "college-management-wlhm.onrender.com",]
 
 
 # Application definition
