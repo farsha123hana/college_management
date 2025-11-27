@@ -137,3 +137,6 @@ DEBUG = False
 ALLOWED_HOSTS = ['*']  # or your domain name
 STATIC_URL = '/static/'
 STATIC_ROOT = BASE_DIR / 'staticfiles'
+import os
+
+ALLOWED_HOSTS = os.environ.get("ALLOWED_HOSTS", "localhost").split(",")
