@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    {% extends 'base.html' %}
+{% block content %}
+  <h2>Student Registration</h2>
+  {% if messages %}
+    {% for message in messages %}
+      <div id="flash-msg" class="alert alert-{{ message.tags }}">{{ message }}</div>
+    {% endfor %}
+  {% endif %}
+  <script>
+    setTimeout(function(){
+      const msg = document.getElementById("flash-msg");
+      if (msg) msg.style.display = "none";
+    }, 3000); // hide after 3 seconds
+  </script>
+
+  <form method="POST">
+    {% csrf_token %}
+
+    <label>Username:</label><br>
+    <input type="text" name="username" required><br>
+
+    <label>Email:</label><br>
+    <input type="email" name="email" required><br>
+
+    <label>Password:</label><br>
+    <input type="password" name="password" required><br>
+
+    <label>Confirm Password:</label><br>
+    <input type="password" name="confirm_password" required><br>
+
+    <label>Place:</label><br>
+    <input type="text" name="place" required><br>
+
+    <label>Address:</label><br>
+    <textarea name="address" required></textarea><br>
+
+    <label>Phone No:</label><br>
+    <input type="text" name="phone_no" required><br>
+
+    <label>Department:</label><br>
+    <select name="department_id" required>
+      <option value="" disabled selected>Select Department</option>
+      {% for dept in departments %}
+        <option value="{{ dept.id }}">{{ dept.name }}</option>
+      {% endfor %}
+    </select><br>
+
+    <button type="submit" class="btn btn-primary mt-3" >Register</button>
+  </form>
+   <p style="margin-top: 10px;">
+      Already have an account? <a href="{% url 'login' %}">Login here</a>
+    </p>
+{% endblock %}
+
+</body>
+</html>

@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    {% extends 'base1.html' %}
+{% block content %}
+<div class="container mt-4 ">
+  <h3 class="mb-4">Update Profile</h3>
+  <form method="post">
+    {% csrf_token %}
+    <div class="mb-3">
+      <label>Username</label>
+      <input type="text" name="username" class="form-control" value="{{ teacher.user.username }}" required>
+    </div>
+
+    <div class="mb-3">
+      <label>Email</label>
+      <input type="email" name="email" class="form-control" value="{{ teacher.user.email }}" required>
+    </div>
+
+    <div class="mb-3">
+      <label>Phone Number</label>
+      <input type="text" name="phone_no" class="form-control" value="{{ teacher.phone_no }}" required>
+    </div>
+
+    <div class="mb-3">
+      <label>Department</label>
+      <select name="department" class="form-select" required>
+        {% for dept in departments %}
+          <option value="{{ dept.id }}" {% if dept == teacher.department %}selected{% endif %}>
+            {{ dept.name }}
+          </option>
+        {% endfor %}
+      </select>
+    </div>
+
+    <div class="mb-3">
+      <label>New Password <small>(Leave blank if not changing)</small></label>
+      <input type="password" name="password" class="form-control">
+    </div>
+
+    <div class="mb-3">
+      <label>Confirm Password</label>
+      <input type="password" name="confirm_password" class="form-control">
+    </div>
+
+    <button type="submit" class="btn btn-success">Update</button>
+    <a href="{% url 'view_teacher_profile' %}" class="btn btn-secondary">Cancel</a>
+  </form>
+</div>
+{% endblock %}
+</body>
+</html>

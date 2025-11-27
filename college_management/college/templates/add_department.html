@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Add Department</title>
+
+  <!-- ✅ Bootstrap & FontAwesome -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+
+  <style>
+    /* Sidebar for desktop */
+    .sidebar {
+      background-color: #f8f9fa;
+      border-right: 1px solid #ccc;
+      padding: 20px;
+      height: 100vh;
+    }
+
+    /* ✅ Mobile-friendly adjustments */
+    @media (max-width: 768px) {
+      .sidebar {
+        height: auto;
+        border-right: none;
+        border-bottom: 1px solid #ccc;
+        text-align: center;
+      }
+    }
+
+    /* Hover effect */
+    .nav-link:hover {
+      background-color: #e9ecef;
+      border-radius: 5px;
+    }
+
+    /* Flash message smooth fade-out */
+    #flash-msg {
+      transition: opacity 0.5s ease-out;
+    }
+  </style>
+</head>
+<body>
+  {% extends 'base1.html' %}
+  {% block content %}
+
+  <div class="container-fluid">
+    <div class="row flex-column flex-md-row"> <!-- ✅ Stack vertically on mobile -->
+      
+      <!-- Sidebar -->
+      <div class="col-12 col-md-3 sidebar">
+        <h4 class="text-center mb-4 text-success">Admin Panel</h4>
+        <ul class="nav flex-column text-center text-md-start">
+          <li class="nav-item mb-2">
+            <a class="nav-link" href="{% url 'add_department' %}">
+              <i class="fas fa-building me-2"></i> Add Department
+            </a>
+          </li>
+          <li class="nav-item mb-2">
+            <a class="nav-link" href="{% url 'admin_view' %}">
+              <i class="fas fa-user-graduate me-2"></i> Student Registrations
+            </a>
+          </li>
+          <li class="nav-item mb-2">
+            <a class="nav-link" href="{% url 'approved_students' %}">
+              <i class="fas fa-check-circle me-2"></i> Approved Students
+            </a>
+          </li>
+          <li class="nav-item mb-2">
+            <a class="nav-link" href="{% url 'admin_teacherview' %}">
+              <i class="fas fa-chalkboard-teacher me-2"></i> View Teachers
+            </a>
+          </li>
+          <li class="nav-item mt-4">
+            <a class="nav-link text-danger" href="{% url 'logout' %}">
+              <i class="fas fa-sign-out-alt me-2"></i> Logout
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Main Content -->
+      <div class="col-12 col-md-9 p-4">
+        <div class="alert alert-primary text-center shadow-sm">
+          <h3>Add Department</h3>
+        </div>
+
+        <!-- Flash messages -->
+        {% if messages %}
+          {% for message in messages %}
+            <div id="flash-msg" class="alert {% if 'error' in message.tags %}alert-danger{% else %}alert-success{% endif %} text-center">
+              {{ message }}
+            </div>
+          {% endfor %}
+        {% endif %}
+
+        <script>
+          setTimeout(function(){
+            const msg = document.getElementById("flash-msg");
+            if (msg) msg.style.opacity = "0";
+            setTimeout(() => msg?.remove(), 500);
+          }, 3000);
+        </script>
+
+        <!-- Add Department Form -->
+        <div class="card shadow-sm p-4 mt-3">
+          <form method="POST">
+            {% csrf_token %}
+            <div class="mb-3">
+              <label for="department_name" class="form-label">Department Name</label>
+              <input type="text" class="form-control" name="department_name" placeholder="Enter Department Name" required>
+            </div>
+            <button type="submit" class="btn btn-success w-100">
+              <i class="fas fa-plus-circle me-2"></i> Add Department
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  {% endblock %}
+</body>
+</html>
