@@ -32,10 +32,7 @@ SECRET_KEY = 'django-insecure-oen2^)13ci0jgz^uw-#)wmy%a3a87!8*lh2mc-%kh92hq5lrvc
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
-ALLOWED_HOSTS = [
-    "localhost",
-    "127.0.0.1",
-    "college-management-wlhm.onrender.com",]
+ALLOWED_HOSTS = []
 
 
 # Application definition
@@ -134,9 +131,6 @@ DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 LOGIN_URL = '/login/'
 
 DEBUG = False
-ALLOWED_HOSTS = [' college-management-wlhm.onrender.com']  # or your domain name
+ALLOWED_HOSTS = ['*']  # or your domain name
 STATIC_URL = '/static/'
 STATIC_ROOT = BASE_DIR / 'staticfiles'
-import os
-
-ALLOWED_HOSTS = os.environ.get("ALLOWED_HOSTS", "localhost").split(",")
